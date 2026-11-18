@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (message && /https?:\/\/|www\.|\[url|<a\s/i.test(message.value)) {
         e.preventDefault();
-        if (note) note.innerHTML = 'Please remove any web links from your message and try again — or just text us at <a href="sms:7787519613" style="color:var(--mauve-deep);font-weight:700;">(778) 751-9613</a>.';
+        if (note) note.innerHTML = 'Please remove any web links from your message and try again — or just call or text us at <a href="tel:7787519613" style="color:var(--mauve-deep);font-weight:700;">(778) 751-9613</a>.';
         message.focus();
         return;
       }

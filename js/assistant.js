@@ -124,7 +124,7 @@
     },
     {
       keywords: ['phone', 'call', 'text', 'email', 'reach you', 'contact'],
-      reply: 'Texting (778) 751-9613 is the fastest way to reach us. You can also call either office or email mettadentures@gmail.com.',
+      reply: 'You can call or text our cell at (778) 751-9613, call either office, or email mettadentures@gmail.com.',
       link: { label: 'Full contact details', href: PAGES.contact }
     },
     {
