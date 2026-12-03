@@ -7,11 +7,16 @@
 
   var PAGES = {
     home: 'index.html', about: 'about.html', services: 'services.html',
-    cdcp: 'cdcp.html', faq: 'faq.html', contact: 'contact.html'
+    cdcp: 'cdcp.html', faq: 'faq.html', contact: 'contact.html', referrals: 'referrals.html'
   };
 
   // Order matters — first matching rule wins. Keep specific rules above generic ones.
   var KB = [
+    {
+      keywords: ['referral', ' refer ', ' refer a', 'referring', 'dental office', 'my dentist sent', 'dentist sent me'],
+      reply: "Dental offices can refer patients to us through our online referral form — we'll contact the patient to book a free consultation and keep the referring office updated. Patients are also welcome to contact us directly, no referral needed.",
+      link: { label: 'Dentist referral form', href: PAGES.referrals }
+    },
     {
       keywords: ['cdcp', 'dental care plan', 'insurance', 'coverage', 'covered'],
       reply: "We're registered CDCP providers at both our Steveston and New Westminster clinics, and we also direct bill many private insurance plans. CDCP covers a large portion of complete dentures, partials, relines and repairs — how much depends on your household income, and if you qualify for the 100% tier, we don't charge any copay at all. Bring any plan details to your free consultation and we'll help you understand your exact coverage.",

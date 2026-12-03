@@ -170,6 +170,10 @@ body::before{
 .brand-text span{ font-size: 0.72rem; font-family: var(--font-body); font-weight: 600; letter-spacing: 0.14em; color: var(--mauve-deep); text-transform: uppercase; }
 
 .main-nav ul{ display: flex; align-items: center; gap: 2.1rem; }
+.site-header .container{ gap: 1.5rem; }
+@media (min-width: 901px) and (max-width: 1150px){
+  .main-nav ul{ gap: 1.2rem; }
+}
 .main-nav a{
   font-weight: 600;
   font-size: 0.98rem;
@@ -695,8 +699,35 @@ body::before{
   font-size: 1rem;
   color: var(--ink);
 }
-.contact-form input:focus, .contact-form textarea:focus{ outline: none; border-color: var(--mauve); }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus{ outline: none; border-color: var(--mauve); }
 .form-note{ font-size: 0.82rem; color: var(--ink-soft); }
+
+/* referral form extras */
+.contact-form select{
+  width: 100%;
+  border: 1.5px solid var(--cream-line);
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 0.9em 1.1em;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.contact-form fieldset{ border: 0; padding: 0; margin: 0; min-width: 0; }
+.contact-form legend{
+  font-family: var(--font-display); font-size: 1.15rem; color: var(--indigo-deep);
+  padding: 0; margin-bottom: 0.7rem;
+}
+.form-section{ display: grid; gap: 1.1rem; padding-bottom: 1.6rem; border-bottom: 1px dashed var(--cream-line); }
+.form-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-form .choice-list{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1rem; }
+.contact-form .choice{ display: flex; align-items: flex-start; gap: 0.55em; font-weight: 400; font-size: 0.95rem; color: var(--ink); margin: 0; cursor: pointer; }
+.contact-form .choice input{ width: auto; margin: 0.2em 0 0; accent-color: var(--mauve); flex-shrink: 0; }
+.contact-form .consent{ font-size: 0.9rem; }
+.req{ color: var(--mauve-deep); }
+@media (max-width: 640px){
+  .form-row, .contact-form .choice-list{ grid-template-columns: 1fr; }
+}
 
 .hours-table{ width: 100%; border-collapse: collapse; }
 .hours-table td{ padding: 0.5em 0; border-bottom: 1px dashed var(--cream-line); font-size: 0.95rem; }
@@ -719,6 +750,7 @@ body::before{
   .team-grid{ grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
   .values-grid{ grid-template-columns: repeat(2, 1fr); }
   .contact-grid{ grid-template-columns: 1fr; }
+  .referral-form-col{ order: -1; }
   .locations-grid, .maps-grid{ grid-template-columns: 1fr; }
   .partners-grid{ grid-template-columns: repeat(2, 1fr); }
   .footer-grid{ grid-template-columns: 1fr 1fr; }

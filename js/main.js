@@ -63,35 +63,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // contact form — submits to FormSubmit.co. The endpoint is only attached at submit time so
+  // FormSubmit.co forms (contact + referral). The endpoint is only attached at submit time so
   // HTML-scraping bots can't find it; obvious bot submissions are dropped silently.
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    const loadedAt = Date.now();
-    contactForm.addEventListener('submit', (e) => {
-      const honey = contactForm.querySelector('input[name="_honey"]');
-      const message = contactForm.querySelector('#message');
-      const note = document.getElementById('form-note');
+  const loadedAt = Date.now();
+  document.querySelectorAll('form[data-endpoint]').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      const honey = form.querySelector('input[name="_honey"]');
+      const note = form.querySelector('.form-note');
       const isBot = (honey && honey.value) || Date.now() - loadedAt < 4000;
       if (isBot) {
         e.preventDefault();
         window.location.href = 'thank-you.html';
         return;
       }
-      if (message && /https?:\/\/|www\.|\[url|<a\s/i.test(message.value)) {
+      const withLink = [...form.querySelectorAll('textarea')].find(t => /https?:\/\/|www\.|\[url|<a\s/i.test(t.value));
+      if (withLink) {
         e.preventDefault();
         if (note) note.innerHTML = 'Please remove any web links from your message and try again — or just call or text us at <a href="tel:7787519613" style="color:var(--mauve-deep);font-weight:700;">(778) 751-9613</a>.';
-        message.focus();
+        withLink.focus();
         return;
       }
-      contactForm.action = atob(contactForm.dataset.endpoint);
-      const btn = contactForm.querySelector('button[type="submit"]');
+      form.action = atob(form.dataset.endpoint);
+      const btn = form.querySelector('button[type="submit"]');
       if (btn) {
         btn.textContent = 'Sending…';
         btn.disabled = true;
       }
     });
-  }
+  });
 
   // scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
