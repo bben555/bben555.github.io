@@ -84,7 +84,7 @@
     },
     {
       keywords: ['hour', 'open', 'when are you', 'appointment only', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'weekend'],
-      reply: "Our New Westminster clinic is open Tuesday to Friday, 11am–4pm. Our Steveston (Richmond) clinic sees patients by appointment only on Mondays and Saturdays — text or call to book.",
+      reply: "Our New Westminster clinic is open Tuesday to Friday, 11am–4pm, and other days by appointment. Our Steveston (Richmond) clinic sees patients by appointment only on Mondays and Saturdays — text or call to book.",
       link: { label: 'Book Now', href: PAGES.contact }
     },
     {
