@@ -65,6 +65,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // FormSubmit.co forms (contact + referral). The endpoint is only attached at submit time so
   // HTML-scraping bots can't find it; obvious bot submissions are dropped silently.
+  // a checkbox with data-requires="<id>" makes that field required while ticked (e.g. SMS opt-in needs a phone)
+  document.querySelectorAll('input[type="checkbox"][data-requires]').forEach(box => {
+    const target = document.getElementById(box.dataset.requires);
+    if (!target) return;
+    const label = document.querySelector(`label[for="${target.id}"]`);
+    const sync = () => {
+      target.required = box.checked;
+      if (label) label.innerHTML = label.textContent.replace(/ \*$/, '') + (box.checked ? ' <span class="req">*</span>' : '');
+    };
+    box.addEventListener('change', sync);
+    sync();
+  });
+
   const loadedAt = Date.now();
   document.querySelectorAll('form[data-endpoint]').forEach(form => {
     form.addEventListener('submit', (e) => {

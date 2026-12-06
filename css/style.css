@@ -702,6 +702,13 @@ body::before{
 .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus{ outline: none; border-color: var(--mauve); }
 .form-note{ font-size: 0.82rem; color: var(--ink-soft); }
 
+/* privacy policy / legal text */
+.legal h2{ margin-bottom: 0.6em; }
+.legal h3{ font-size: 1.25rem; margin: 1.8em 0 0.5em; }
+.legal ul{ margin: 0 0 1em 1.3em; padding: 0; }
+.legal li{ margin-bottom: 0.5em; }
+.legal a{ color: var(--mauve-deep); font-weight: 700; }
+
 /* referral form extras */
 .contact-form select{
   width: 100%;
